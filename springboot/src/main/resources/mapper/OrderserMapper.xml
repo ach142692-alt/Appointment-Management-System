@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.OrderserMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Orderser">
+        select orderser.*, user.name as userName from `orderser`
+        left join user on orderser.user_id = user.id
+
+        left join orderser_detail on orderser_detail.order_id = orderser.id
+
+        <where>
+            <if test="orderNo != null"> and orderser.order_no like concat('%', #{orderNo}, '%')</if>
+
+            <if test="servicesName != null"> and orderser_detail.services_name like concat('%', #{servicesName}, '%')</if>
+
+            <if test="userId != null"> and orderser.user_id = #{userId}</if>
+        </where>
+        group by orderser.id
+        order by orderser.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Orderser">
+        select * from `orderser` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `orderser` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Orderser" useGeneratedKeys="true" keyProperty="id">
+        insert into `orderser`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="orderNo != null">order_no,</if>
+            <if test="total != null">total,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="status != null">status,</if>
+            <if test="time != null">time,</if>
+            <if test="deliverType != null">deliver_type,</if>
+            <if test="address != null">address,</if>
+            <if test="deliver != null">deliver,</if>
+
+            <!-- 新增4个字段 -->
+            <if test="contactName != null">contact_name,</if>
+            <if test="contactPhone != null">contact_phone,</if>
+            <if test="pet != null">pet,</if>
+            <if test="appointmentDate != null">appointment_date,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="orderNo != null">#{orderNo},</if>
+            <if test="total != null">#{total},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="time != null">#{time},</if>
+            <if test="deliverType != null">#{deliverType},</if>
+            <if test="address != null">#{address},</if>
+            <if test="deliver != null">#{deliver},</if>
+
+            <!-- 新增4个字段 -->
+            <if test="contactName != null">#{contactName},</if>
+            <if test="contactPhone != null">#{contactPhone},</if>
+            <if test="pet != null">#{pet},</if>
+            <if test="appointmentDate != null">#{appointmentDate},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Orderser">
+        update `orderser`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="orderNo != null">
+                order_no = #{orderNo},
+            </if>
+            <if test="total != null">
+                total = #{total},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="deliverType != null">
+                deliver_type = #{deliverType},
+            </if>
+            <if test="address != null">
+                address = #{address},
+            </if>
+            <if test="deliver != null">
+                deliver = #{deliver},
+            </if>
+
+            <!-- 新增4个字段 -->
+            <if test="contactName != null">
+                contact_name = #{contactName},
+            </if>
+            <if test="contactPhone != null">
+                contact_phone = #{contactPhone},
+            </if>
+            <if test="pet != null">
+                pet = #{pet},
+            </if>
+            <if test="appointmentDate != null">
+                appointment_date = #{appointmentDate},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

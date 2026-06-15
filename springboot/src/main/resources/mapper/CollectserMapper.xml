@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CollectserMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Collectser">
+        select collectser.*, services.name as servicesName, services.img as servicesImg, services.price as servicesPrice, user.name as userName from `collectser`
+        left join services on collectser.services_id = services.id
+        left join user on collectser.user_id = user.id
+        <where>
+            <if test="servicesName != null"> and services.name  like concat('%', #{servicesName}, '%')</if>
+            <if test="userId != null"> and collectser.user_id  = #{userId}</if>
+            <if test="servicesId != null"> and collectser.services_id  = #{servicesId}</if>
+        </where>
+        order by collectser.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Collectser">
+        select * from `collectser` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `collectser` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Collectser" useGeneratedKeys="true">
+            insert into `collectser`
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">id,</if>
+                <if test="servicesId != null">services_id,</if>
+                <if test="userId != null">user_id,</if>
+                <if test="time != null">time,</if>
+            </trim>
+            values
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">#{id},</if>
+                <if test="servicesId != null">#{servicesId},</if>
+                <if test="userId != null">#{userId},</if>
+                <if test="time != null">#{time},</if>
+            </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Collectser">
+        update `collectser`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="servicesId != null">
+                services_id = #{servicesId},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

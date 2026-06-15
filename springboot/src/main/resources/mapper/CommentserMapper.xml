@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CommentserMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Commentser">
+        select `commentser`.*,
+        user.name as userName,
+        user.avatar as userAvatar,
+        orderser.order_no as orderNo,
+        services.name as servicesName,
+        services.img as servicesImg
+        from `commentser`
+        left join user on `commentser`.user_id = user.id
+        left join orderser on `commentser`.order_id = orderser.id
+        left join services on `commentser`.services_id = services.id
+        <where>
+            <if test="content != null"> and `commentser`.content like concat('%', #{content}, '%')</if>
+            <if test="userId != null"> and `commentser`.user_id = #{userId}</if>
+            <if test="servicesId != null"> and `commentser`.services_id = #{servicesId}</if>
+            <if test="orderId != null"> and `commentser`.order_id = #{orderId}</if>
+            <if test="servicesName != null"> and services.name like concat('%', #{servicesName}, '%')</if>
+        </where>
+        order by `commentser`.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Commentser">
+        select * from `commentser` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `commentser` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Commentser" useGeneratedKeys="true" keyProperty="id">
+        insert into `commentser`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="score != null">score,</if>
+            <if test="content != null">content,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="time != null">time,</if>
+            <if test="orderId != null">order_id,</if>
+            <if test="servicesId != null">services_id,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="score != null">#{score},</if>
+            <if test="content != null">#{content},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="time != null">#{time},</if>
+            <if test="orderId != null">#{orderId},</if>
+            <if test="servicesId != null">#{servicesId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Commentser">
+        update `commentser`
+        <set>
+            <if test="score != null">score = #{score},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="time != null">time = #{time},</if>
+            <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="servicesId != null">services_id = #{servicesId},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

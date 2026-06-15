@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.OrderserDetailMapper">
+
+    <select id="selectAll" resultType="com.example.entity.OrderserDetail">
+        select * from `orderser_detail`
+        <where>
+            <if test="orderId != null">and orderser_detail.order_id = #{orderId}</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.OrderserDetail">
+        select * from `orderser_detail` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `orderser_detail` where id = #{id}
+    </delete>
+
+    <delete id="deleteByOrderId">
+        delete from `orderser_detail` where order_id = #{orderId}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.OrderserDetail" useGeneratedKeys="true" keyProperty="id">
+        insert into `orderser_detail`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="servicesId != null">services_id,</if>
+            <if test="num != null">num,</if>
+            <if test="orderId != null">order_id,</if>
+            <if test="servicesImg != null">services_img,</if>
+            <if test="servicesName != null">services_name,</if>
+            <if test="servicesPrice != null">services_price,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="servicesId != null">#{servicesId},</if>
+            <if test="num != null">#{num},</if>
+            <if test="orderId != null">#{orderId},</if>
+            <if test="servicesImg != null">#{servicesImg},</if>
+            <if test="servicesName != null">#{servicesName},</if>
+            <if test="servicesPrice != null">#{servicesPrice},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.OrderserDetail">
+        update `orderser_detail`
+        <set>
+            <if test="servicesId != null">services_id = #{servicesId},</if>
+            <if test="num != null">num = #{num},</if>
+            <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="servicesImg != null">services_img = #{servicesImg},</if>
+            <if test="servicesName != null">services_name = #{servicesName},</if>
+            <if test="servicesPrice != null">services_price = #{servicesPrice},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>
