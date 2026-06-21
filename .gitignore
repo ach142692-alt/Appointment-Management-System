@@ -1,2 +1,5 @@
-# Project exclude paths
-/springboot/target/
+.idea/
+target/
+*.iml
+.mvn/
+node_modules/
